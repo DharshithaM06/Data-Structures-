@@ -1,0 +1,84 @@
+// Include Header files
+#include <stdio.h>
+#include <stdlib.h>
+
+// Main function  
+int main() 
+{
+  int noOfNodes; 
+  // Getting number of nodes from user
+  printf("Enter number of nodes: ");
+  scanf("%d", &noOfNodes);
+  // Allocate memory for adjacency matrix
+  int **adj = (int **)malloc(sizeof(int) * noOfNodes);
+  for (int rows = 0; rows < noOfNodes; rows++) 
+  {
+  adj[rows] = (int *)malloc(sizeof(int) * noOfNodes);
+  for (int columns = 0; columns < noOfNodes; columns++) 
+   {
+  adj[rows][columns] = 0; // initialize to no edges
+    }
+    }
+    // Variable to store number of edges
+    int edgeCount = 0; 
+    // Itereate through loop
+    for (int rows = 0; rows < noOfNodes; rows++) 
+     {
+     for (int columns = rows + 1; columns < noOfNodes; columns++) 
+        {
+          int Answer; 
+          printf("Connected node %d and node %d? (0/1): ", rows + 1, columns + 1);
+          scanf("%d", &Answer);
+          if (Answer == 1) {
+          // Mark both directions for undirected graph
+            adj[rows][columns] = 1;
+            adj[columns][rows] = 1;
+            // Maximize edge count
+            edgeCount++; 
+        }
+        }
+        }
+        // Print Adjacency Matrix
+        printf("\nAdjacency Matrix:\n");
+        for (int rows = 0; rows < noOfNodes; rows++) 
+        {
+        for (int columns = 0; columns < noOfNodes; columns++) 
+        {
+      printf("%d ", adj[rows][columns]);
+      }
+      printf("\n");
+      }
+      // Create incidence matrix
+      int **incidence_matrix = (int **)malloc(sizeof(int*) * noOfNodes);
+      for (int rows = 0; rows < noOfNodes; rows++) 
+      {
+      incidence_matrix[rows] = (int *)malloc(sizeof(int) * edgeCount);
+      for (int columns = 0; columns < edgeCount; columns++) 
+      {
+      incidence_matrix[rows][columns] = 0; // initialize to 0
+      }
+      }
+      int column_count = 0;
+      for (int rows = 0; rows < noOfNodes; rows++) 
+      {
+      for (int columns = rows + 1; columns < noOfNodes; columns++) 
+      {
+      if (adj[rows][columns] == 1) 
+      {
+      incidence_matrix[rows][column_count] = 1;
+      incidence_matrix[columns][column_count] = 1;
+      column_count++;
+      }
+      }
+      }
+      // Print Incidence Matrix
+      printf("\nIncidence Matrix:\n");
+      for (int rows = 0; rows < noOfNodes; rows++) 
+      {
+      for (int columns = 0; columns < edgeCount; columns++) {
+      printf("%d ", incidence_matrix[rows][columns]);
+      }
+      printf("\n");
+      }
+      return 0;
+      }
