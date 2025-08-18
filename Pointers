@@ -1,11 +1,10 @@
 // Include Header files
 #include <stdio.h>
 #include <stdlib.h>
-
+int noOfNodes;
 // Main function  
 int main() 
 {
-  int noOfNodes; 
   // Getting number of nodes from user
   printf("Enter number of nodes: ");
   scanf("%d", &noOfNodes);
